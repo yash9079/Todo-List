@@ -1,0 +1,189 @@
+/* 1. Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* 2. Define Theme Colors (Dark Mode Palette) */
+:root {
+  --bg-body-1: #0f172a;
+  --bg-body-2: #1e1b4b;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8; /* Indigo */
+  --accent-glow: rgba(129, 140, 248, 0.4);
+  --btn-gradient: linear-gradient(135deg, #6366f1, #a855f7);
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif; /* Applied the imported font */
+}
+
+body {
+  /* Deep, rich dark gradient */
+  background: radial-gradient(circle at top, var(--bg-body-2), var(--bg-body-1));
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+}
+
+.app {
+  background: var(--bg-card);
+  width: 400px; /* Slightly wider for better spacing */
+  padding: 2rem; /* Using rem for scalable spacing */
+  border-radius: 20px;
+  /* subtle border for definition */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* deep shadow for floating effect */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  /* Modern Gradient Text Effect */
+  background: var(--btn-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.input-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--bg-input);
+  border: 2px solid transparent; /* Prepare for focus border */
+  color: white;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.input-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-box input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.input-box button {
+  padding: 0 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--btn-gradient);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 20px; /* Make the + or 'Add' larger */
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.input-box button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 400px;
+  overflow-y: auto; /* Adds scroll if list gets long */
+  padding-right: 5px; /* Space for scrollbar */
+}
+
+/* Custom Scrollbar Styling */
+.todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+.todo-list::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.todo-item {
+  background: rgba(255, 255, 255, 0.03); /* Very subtle transparency */
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid var(--accent-primary); /* Left accent bar */
+  transition: transform 0.2s, background 0.2s;
+}
+
+.todo-item:hover {
+  transform: translateX(5px); /* Slide effect on hover */
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.todo-item span {
+  font-size: 15px;
+  color: var(--text-main);
+  word-break: break-word; /* Prevents long text from breaking layout */
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modern "Ghost" Buttons (Outline style that fills on hover) */
+
+/* Edit Button */
+.actions .edit {
+  background: transparent;
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+.actions .edit:hover {
+  background: var(--warning);
+  color: #1a1a1a;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Delete Button */
+.actions .delete {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.actions .delete:hover {
+  background: var(--danger);
+  color: white;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
